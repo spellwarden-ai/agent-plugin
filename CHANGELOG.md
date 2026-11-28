@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0 (2026-11-28)
+
+- Runs the scanner `spellwarden==1.28.0`, up from 1.27.0. An executable Markdown file whose first line starts with `#!` is now read as a script, and the command's reports group findings in tests and fixtures. The repository's own CI scan uses the Spellwarden action v1.28.0.
+
 ## 1.5.0 (2026-11-27)
 
 - Runs the scanner `spellwarden==1.27.0` (68 rules), up from 1.26.0. SW-SKL-010 now reports binary content only: a readable script committed as executable is no longer called a bundled binary, and is read by the script rules instead. The repository's own CI scan uses the Spellwarden action v1.27.0.
