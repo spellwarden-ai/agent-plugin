@@ -75,7 +75,7 @@ The agent reports the result (passed, failed or incomplete), each critical and h
 - **Rules.** To judge a finding, the agent reads the rule from `rules --format json`, which runs on your machine, or from the rule's page on spellwarden.ai.
 - **Content fetched again.** When findings are judged after the first scan's copy was deleted, the agent runs a second `git clone --depth 1` into a new temporary directory.
 - **Updates.** To check an update, the agent runs a full `git clone` of the new version into a temporary directory, compares it with `git diff`, and deletes the directory afterwards.
-- **Files written in your repository, only with your yes for each write:** `.spellwarden/baseline.yml` (`baseline add`), `.spellwarden/lock.json` (`lock`), a pre-commit entry, `.github/workflows/spellwarden.yml` or an `include` in `.gitlab-ci.yml`, and fixes you agreed to. The skills never write agent configuration.
+- **Files written in your repository, only with your yes for each write:** `.spellwarden/baseline.yml` (`baseline add`), `.spellwarden/lock.json` (`lock`), a pre-commit entry, `.github/workflows/spellwarden.yml` or an `include` in `.gitlab-ci.yml`, and fixes you agreed to. A fix can change agent configuration in your own repository, such as a settings file or an MCP server entry, and only after you have seen the change and said yes to it.
 - **In your CI.** Once added to your CI, the Spellwarden action and the GitLab component send a usage ping unless `telemetry` is off.
 - **Never by default:** `--analyze`, which sends content to a model endpoint you name, and `--upload`, which sends results to a Spellwarden organisation. The agent uses them only when you ask for them by name.
 

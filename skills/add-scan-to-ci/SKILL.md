@@ -95,7 +95,7 @@ Write none of these without the user's yes.
 
 ## 6. Verify
 
-Run the same scan on this machine: `spellwarden scan . --fail-on <the same level>`, with `--preset <the same preset>` when one is set and `--locked` when a lock file exists. Quote its exit code: 0 passed, 1 failed, 2 incomplete. Say that the first request's run should show the same findings.
+Run the same scan on this machine: `spellwarden scan . --fail-on <the same level>`, with `--preset <the same preset>` when one is set and `--locked` when a lock file exists. Quote its exit code: 0 passed, 1 failed, 2 incomplete, 3 the lock file is absent or out of date (with `--locked`). On exit 3 the first request fails the same way: offer the check-content-update skill. Say that the first request's run should show the same findings.
 
 On exit 2, stop. Give the user the scanner's message word for word and say that the result is incomplete and is not a pass. Do not retry with other flags. The user decides what to do. When the scan passed, say that a passed scan means that no rule found a problem, and that it does not prove the content is safe.
 
@@ -113,6 +113,8 @@ Connected mode takes one credential, never two: the action refuses `org` togethe
 - **GitHub with a CI key**, for a pipeline that cannot use a CI connection: the input `api-key: ${{ secrets.SPELLWARDEN_API_KEY }}` and no `org`. The key comes only from a secret.
 - **GitLab with a CI connection:** the input `org: <slug>`. The component requests the ID token itself. Tell the user that the project must then not have the variable `SPELLWARDEN_API_KEY`, not even one inherited from a group.
 - **GitLab with a CI key:** no input. The user stores the key as the masked CI/CD variable `SPELLWARDEN_API_KEY`. Never write the key into a file.
+
+In connected mode the results can go to the organisation's dashboard: on GitHub the repository's `connected.upload` setting decides, and on GitLab they go there by default. The input `upload: "false"` (GitHub) or `upload: false` (GitLab) keeps them on the runner. Tell the user this and ask which they want before you write the input.
 
 For scanning pull requests from forks in connected mode, point the user to the action's README, `https://github.com/spellwarden-ai/scan`. Do not write that recipe.
 

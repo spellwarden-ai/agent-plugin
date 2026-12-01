@@ -116,6 +116,10 @@ def check_skill_set(root, problems):
     for copy in COPIES:
         folder = root / copy
         copied = sorted(path.name for path in folder.iterdir() if path.is_dir()) if folder.is_dir() else []
+        if folder.is_dir():
+            for path in sorted(folder.iterdir()):
+                if not path.is_dir():
+                    problems.append(f"{copy}/{path.name} is a file; {copy} holds only skill folders")
         missing = sorted(set(names) - set(copied))
         extra = sorted(set(copied) - set(names))
         if missing:

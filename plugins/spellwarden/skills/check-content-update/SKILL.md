@@ -29,7 +29,7 @@ Make a new temporary directory whose name starts with `spellwarden-scan-`: `mkte
 
 | Code | Meaning | Next |
 |---|---|---|
-| 0 | Nothing changed since the lock. | Say so and stop. |
+| 0 | Nothing changed since the lock. | When the user named a new version that is not in the repository yet, go on with the git source case below. Otherwise say so and stop. |
 | 3, with a list | The lock is out of date. Its `added skill`, `changed skill` and `removed` lines name what changed. | Steps 3 to 6 for those paths. |
 | 3, lock absent | The lock file is absent, so there is no approved state to compare with. | Say so. Review the content as it is now (steps 3 to 6), and offer a first lock in step 7. When the user names an earlier commit, compare with `git diff <earlier commit>`. |
 | 2 | The check is incomplete. | Follow the exit 2 rule below. |
