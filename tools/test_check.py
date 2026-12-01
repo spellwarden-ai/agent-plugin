@@ -29,7 +29,7 @@ DESCRIPTIONS = {
 }
 BODIES = {
     "scan-before-install": f"The scanner is pinned to version {PIN}.\n",
-    "judge-results": "Judge each result in its context.\n",
+    "judge-results": f"Judge each result in its context. The scanner is pinned to version {PIN}.\n",
     "wire-pipelines": (
         "```yaml\n"
         f"      - uses: actions/checkout@{CHECKOUT}  # v7.0.1\n"
@@ -197,6 +197,9 @@ CASES = [
     ("pinned-version sentence",
      lambda root: edit_skill(root, "scan-before-install", f"pinned to version {PIN}", "pinned to version 9.8.6"),
      f"does not name version {PIN}"),
+    ("pinned-version sentence in another skill",
+     lambda root: edit_skill(root, "judge-results", f"pinned to version {PIN}", "pinned to version 9.8.6"),
+     "skills/judge-results/SKILL.md says pinned to version 9.8.6"),
     ("PyPI pin in a skill body",
      lambda root: edit_skill(root, "judge-results", "Judge each", "Run `spellwarden==9.8.6`. Judge each"),
      "skills/judge-results/SKILL.md pins spellwarden==9.8.6"),

@@ -38,6 +38,7 @@ FRONT_MATTER = re.compile(
 SCANNER = re.compile(r"spellwarden==(\d+\.\d+\.\d+)")
 ACTION = re.compile(r"spellwarden-ai/scan@([0-9a-f]{40})  # v(\d+\.\d+\.\d+)")
 COMPONENT = re.compile(r"gitlab\.com/spellwarden-ai/scan/scan@(\S+)")
+PINNED_SENTENCE = re.compile(r"pinned to version (\d+\.\d+\.\d+)")
 REV = re.compile(r"^\s*rev: (\S+)\s*$", re.M)
 CHECKOUT = re.compile(r"actions/checkout@([0-9a-f]{40})  # (v\S+)")
 USE_CLAUSE = re.compile(r"\(use ([^)]*)\)")
@@ -201,6 +202,8 @@ def check_pins(root, names, texts, pin, problems):
     for rel, text in pin_files.items():
         for found in sorted(set(SCANNER.findall(text)) - {pin}):
             problems.append(f"{rel} pins spellwarden=={found}, SKILL.md metadata says {pin}")
+        for found in sorted(set(PINNED_SENTENCE.findall(text)) - {pin}):
+            problems.append(f"{rel} says pinned to version {found}, SKILL.md metadata says {pin}")
         for start in (match.start() for match in re.finditer(r"spellwarden-ai/scan@", text)):
             match = ACTION.match(text, start)
             if not match:
