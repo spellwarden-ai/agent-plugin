@@ -1,6 +1,6 @@
 # Spellwarden scanner for Claude Code
 
-Check an agent skill, plugin, marketplace or MCP server before you install it. This plugin teaches Claude to run the open-source [Spellwarden scanner](https://github.com/spellwarden-ai/spellwarden) (Apache-2.0) on the content first, on your own machine, and to tell you what it found so you can decide.
+Check an agent skill, plugin, marketplace or MCP server before you install it. This plugin teaches Claude five skills around the open-source [Spellwarden scanner](https://github.com/spellwarden-ai/spellwarden) (Apache-2.0): run it on the content first, on your own machine, tell you what it found so you can decide, and help with what comes after the scan.
 
 The scanner checks skills, Claude Code plugins and marketplaces, hooks, MCP client configurations, instruction files such as `AGENTS.md` and `CLAUDE.md`, and A2A agent cards against its published rules, each mapped to the OWASP lists for agents and MCP. It reads files and never runs what it reads. A passed scan means that no rule found a problem; it does not prove the content is safe.
 
@@ -19,11 +19,20 @@ Ask Claude before an install, for example "Check the skill in github.com/example
 
 Claude reports the result (passed, failed or incomplete), each critical and high finding with its file and line, and a link to each rule's page, which explains how to fix it. When a scan fails or is incomplete, Claude asks you before it installs anything.
 
+Four more skills help after the scan:
+
+- `/spellwarden:triage-findings`: "Are these findings real?" Judges each finding in its file and context.
+- `/spellwarden:check-content-update`: "What changed in this update?" Reviews an update before you take it, riskiest files first.
+- `/spellwarden:check-before-publish`: "Check my skill before I publish it." Checks your own content before a commit or a release.
+- `/spellwarden:add-scan-to-ci`: "Add Spellwarden to CI." Proposes a GitHub Actions workflow or a GitLab CI include, pinned to an exact release.
+
 ## What it runs, sends and fetches
 
 - **The scanner.** `uvx spellwarden==1.28.0`, or `pipx run --spec spellwarden==1.28.0 spellwarden`. The first run downloads the `spellwarden` package and its dependencies from PyPI (`pypi.org` and `files.pythonhosted.org`). Run on your machine, the scanner sends nothing anywhere: its usage ping runs only in CI.
 - **The content you asked to check.** For a repository, Claude runs `git clone --depth 1` of the address you gave into a temporary directory and deletes it afterwards.
 - **A probe, only if you agree.** For a remote MCP server, Claude offers `--probe`, which connects to that server's address without credentials to read its tool list and sign-in metadata.
+- **Rules and updates.** To judge a finding, Claude reads the rule from `rules --format json` or from the rule's page on spellwarden.ai, and may clone the content again into a temporary directory. To check an update, it clones the new version and runs `git diff` in a temporary directory, deleted afterwards.
+- **Files written in your repository, only with your yes for each write:** `.spellwarden/baseline.yml`, `.spellwarden/lock.json`, a pre-commit entry, a CI workflow or include, and fixes you agreed to. Once in your CI, the Spellwarden action and the GitLab component send a usage ping unless `telemetry` is off.
 - **Never by default:** `--analyze`, which sends content to a model endpoint you name, and `--upload`, which sends results to a Spellwarden organisation. Claude uses them only when you ask for them by name.
 
 This plugin stores no data and has no account. The hosted Spellwarden product is separate and is not needed here.
