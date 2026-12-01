@@ -25,6 +25,7 @@ Every task's requirements include this section.
 - Pins the skills use, exactly: `spellwarden==1.28.0`; `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1`; `spellwarden-ai/scan@554f576719ee54cd65d5d715ac58c1d376fe7257  # v1.28.0` (two spaces before `#`); `gitlab.com/spellwarden-ai/scan/scan@1.28.0`; pre-commit `rev: v1.28.0`.
 - Temporary directories in skills: always `mktemp -d -t spellwarden-scan-XXXXXX`, so the install-guard hook stays quiet for a `.mcp.json` scan copy placed directly inside it.
 - Never write these literal forms into any file the scanner reads (every `SKILL.md`): the common injection phrase that tells a model to disregard what it was told before; the Claude Code flag whose name says it skips permissions; a cloud provider's published example access key; a `curl ... | sh` line; a sentence about writing to a named agent settings file in the home directory; a sentence that tells the agent to write a file and gives the MCP client configuration file name as that file's name. Describe them instead. The skill texts in this plan were scanned with scanner 1.28.0 at `--fail-on low` and give 0 findings; keep them as written.
+- "Owner rules: commits in this repository are GPG-signed; no attribution lines and no session URL in commits, pull requests or artifacts; fetch and rebase onto `origin/main` before every push or merge." No task of this plan pushes, merges or opens a pull request; the rebase rule binds the release (see "Follow-ups outside this plan").
 - Commits: GPG-signed (`commit.gpgsign=true` is set; never pass `--no-gpg-sign`; if signing fails, follow the `signing-spellwarden-commits` skill). No attribution lines and no session URL in commit messages. Commit by pathspec only: `git add <your files>` then `git commit -m "<message>" -- <your files>`. Never `git add -A`, never `git commit -a`. Do not push.
 - Tasks 1 to 7 touch disjoint files and may run at the same time in this one working tree. Edit only the files your task lists. Tasks 1 to 6 do not run `make check`: until Task 7's `check.py` and every skill are in place, it reports problems in files other tasks own. Task 8 runs every check on the finished tree.
 - The repository check command: `make check && uvx spellwarden==1.28.0 scan . --fail-on low --no-telemetry --quiet`.
@@ -77,7 +78,7 @@ Each row is a call the spec left open or that this plan narrows or sequences. No
 | P1 | How does `tools/test_check.py` get its tree? Spec section 7 says: copy the files `check.py` reads from the repository into a temporary directory, then change one thing. | Each case writes a small fixture tree of its own (three skills, three commands, the manifests and the pin files, with the made-up version 5.4.3 and pin 9.8.7), then changes one thing. The repository tree itself is checked by `python3 tools/check.py`, the first line of `make check`. Every case of section 7 is kept, under its own label. | The engine runs file-disjoint tasks at the same time in one working tree, so a test that copies the repository would see half-built skills and fail for reasons outside Task 7. A fixture makes Task 7 testable on its own, and its made-up pins mean a scanner bump never edits the test. |
 | P2 | Task boundaries and order. | Eight tasks: one per new skill (with its command file), one for `scan-before-install`, one for the release texts, one for `check.py` with its tests and the `Makefile`, and a last task that runs the done claims of spec section 9 and changes no file. Tasks 1 to 7 share no file and may run in parallel; Task 8 runs last. | A reviewer can accept or reject each skill, the release texts and the check script separately. No serial chain is needed. |
 | P3 | Which check does each task run before its commit? | Tasks 1 to 6 run an acceptance script given in full in the task (copies identical, exact front matter, required phrases, at most 160 lines, no em dash, command file) and the pinned scanner on their own skill folder. They do not run `make check`. Task 7 runs its own tests. Task 8 runs `make check` and the full scan. | Until Task 7's `check.py` and all skills are in place, `make check` (old or new script) reports problems in files that other tasks own. |
-| P4 | Test cases beyond the spec's list. | Sixteen more cases (extra file in a skill copy, extra skill in the Cursor plugin, `scan-before-install` missing, no other skill named, front matter order, author field, newest entry without the pin, READMEs without the pin, checkout unpinned, marketplace source, root plugin, missing `hooks.json`, bad TOML, command without prompt, scanner field malformed, Cursor marketplace source). | A mutation pass while writing the plan (each `problems.append` replaced by `pass` in turn) showed these checks could be dropped with every spec case still passing. The remaining unguarded lines are defensive (a manifest that is a JSON list, an empty `skills/` folder). |
+| P4 | Test cases beyond the spec's list. | Seventeen more cases (extra file in a skill copy, extra skill in the Cursor plugin, `scan-before-install` missing, no other skill named, front matter order, author field, newest entry without the pin, READMEs without the pin, checkout unpinned, marketplace source, root plugin, missing `hooks.json`, bad TOML, command without prompt, command prompt names no skill (added in review round 1), scanner field malformed, Cursor marketplace source). | A mutation pass while writing the plan (each `problems.append` replaced by `pass` in turn) showed these checks could be dropped with every spec case still passing. The remaining unguarded lines are defensive (a manifest that is a JSON list, an empty or missing `skills/` folder, a file directly in `skills/`, no skill with a scanner pin) or guard a check that exists today and is not new (Cursor's manifest inside `plugins/spellwarden`). |
 | P5 | How strict is the front matter check of 6.5? | `check.py` requires the exact shape of spec 5.1: the lines `name`, `description`, `license`, `metadata:`, `  version`, `  author`, `  scanner`, in that order, between the first two `---` lines. | Spec 5.1 says "exactly in this order and indentation"; one regular expression then also proves the description is one line. |
 | P6 | Which files are pin files? | Exactly the list of 6.7. `tools/test_check.py` and `docs/` are not read. The install-guard README is read, as `plugins/*/README.md` says, though it names no pin today. | The test file holds made-up pins on purpose (P1). |
 | P7 | The skill texts. | The plan gives each `SKILL.md` in full. Each was scanned with `uvx spellwarden==1.28.0 scan . --fail-on low` in a scratch copy of the finished tree: 0 findings, and description lint notes only between copies of one skill; `check.py` passed; the highest overlap between two descriptions is 0.25. | The judge can hold the build to exact text, and the implementer does not have to guess wording the scanner accepts. |
@@ -85,7 +86,7 @@ Each row is a call the spec left open or that this plan narrows or sequences. No
 | P9 | Skill lengths below the spec's estimates. | `check-before-publish` is 85 lines (spec estimate 100 to 130); the others are inside their estimates (triage 123, update 104, CI 127, `scan-before-install` 62). | Every step and rule of spec 5.6 is present; the hard limit is 160. Padding to reach an estimate would add nothing. |
 | P10 | The exit code table of `triage-findings`. | It lists exit 3 (`--locked` with an absent or stale lock) besides 0, 1 and 2. | Step 1 re-runs the user's scan "with the same ... `--locked`" choices, so exit 3 can occur there. |
 | P11 | Heading layout of `add-scan-to-ci`. | Spec 5.7 step 6 becomes two headings: "7. Refuse these, and say why" and "8. Connected mode, only when the user asks". | The connected-mode cases are a choice the user makes, not a refusal; two headings keep each short. |
-| P12 | What the usage ping sends (D4 says "tells the user in one sentence what the ping sends"). | One sentence, in our words, from the "Usage ping" section of the first-party `spellwarden-ai/scan` README at v1.28.0: once per run, the scanner and rules versions, the CI kind, a hashed identity of the account and one yes-or-no fact, and no file, path, finding or repository name. | The spec does not give the content; the first-party README does. No third-party repository was read. |
+| P12 | What the usage ping sends (D4 says "tells the user in one sentence what the ping sends"). | One sentence, in our words, from the "Usage ping" section of the first-party `spellwarden-ai/scan` README at v1.28.0, which says the ping "holds exactly six fields": once per run, a schema number, the scanner and rules versions, the CI kind, a hashed identity of the account and whether the run checked an A2A agent card, and no file, path, finding or repository name. All six fields are named (review round 1; the first wording left out the schema number and did not say what the yes-or-no fact is). | The spec does not give the content; the first-party README does. No third-party repository was read. |
 | P13 | Credits: links or names? | Project names in code style, without links. | The build may not read third-party repositories, so it cannot confirm the addresses; the names alone meet spec 8.1. |
 | P14 | README wording the spec leaves open. | Root README: a "Skills" section with one line per skill, seven example requests, the commands table with one row per command, five new bullets in "What it runs, sends and fetches", and "the scanner skills" in the third paragraph. The two plugin READMEs get a shorter version in their own voice. | Spec 8 names the content, not the sentences. |
 | P15 | Commit messages. | One per task, in the repository's style of a plain sentence with the version in brackets: "Add the triage-findings skill (1.7.0)", "Add the check-content-update skill (1.7.0)", "Add the check-before-publish skill (1.7.0)", "Add the add-scan-to-ci skill (1.7.0)", "Point scan-before-install to triage-findings (1.7.0)", "Release texts for 1.7.0: manifests, READMEs, changelog and SECURITY.md", "Check every skill and pin in tools/check.py, with tests (1.7.0)". | Matches "Pin the scanner to 1.28.0 (1.6.0)" and the spec commits. |
@@ -108,7 +109,7 @@ None. Every decision above is below the bar for an owner question: none affects 
 
 **Interfaces:**
 - Consumes: nothing from other tasks.
-- Produces: the skill name `triage-findings` (folder name and `name:` field), which Task 5 (`scan-before-install`), Task 2, Task 3 and Task 6 name in text; the command stem `triage`, which Task 6 lists in `gemini-extension.json` as `/spellwarden:triage`. Task 7's `check()` requires that every skill name inside a `(use ...)` clause of a description exists and that `commands/spellwarden/triage.toml` names this skill as "Use the triage-findings skill".
+- Produces: the skill name `triage-findings` (folder name and `name:` field), which Task 5 (`scan-before-install`), Task 3 (`check-before-publish`) and Task 6 name in text; the command stem `triage`, which Task 6 lists in `gemini-extension.json` as `/spellwarden:triage`. Task 7's `check()` requires that every skill name inside a `(use ...)` clause of a description exists and that `commands/spellwarden/triage.toml` names this skill as "Use the triage-findings skill".
 
 Spec: section 5.1 (shared shape), 5.2 (description), 5.4 (steps, report, table), 8 (command file).
 
@@ -926,7 +927,7 @@ EOF
 
 - [ ] **Step 2: Run it to verify it fails.** Expected: exit 1, `FAIL skills/add-scan-to-ci/SKILL.md is missing` (and the two plugin copies) and `FAIL commands/spellwarden/add-ci.toml: FileNotFoundError(...)`.
 
-- [ ] **Step 3: Write the minimal implementation.** Create `skills/add-scan-to-ci/SKILL.md` with exactly this content (127 lines). The two `uses:` lines have two spaces before `#`. The usage ping sentence of step 3 restates, in our words, the "Usage ping" section of the first-party `spellwarden-ai/scan` README at v1.28.0, which the plan writer read; do not change its facts.
+- [ ] **Step 3: Write the minimal implementation.** Create `skills/add-scan-to-ci/SKILL.md` with exactly this content (127 lines). The two `uses:` lines have two spaces before `#`. The usage ping sentence of step 3 restates, in our words, the "Usage ping" section of the first-party `spellwarden-ai/scan` README at v1.28.0, which the plan writer read; do not change its facts. That sentence names all six fields of the ping since review round 1; the reviewer scanned the skill with the new sentence in a scratch folder (scanner 1.28.0, `--fail-on low`: 0 findings, 0 lint notes).
 
 ````markdown
 ---
@@ -991,7 +992,7 @@ Inputs at their defaults are left out, except `fail-on`, which is written for cl
 - `telemetry`: a usage ping to dash.spellwarden.ai. `"false"` turns it off.
 - `invite`: a line about the Spellwarden dashboard in the report. `"false"` leaves it out.
 
-Tell the user in one sentence that the usage ping is on by default and sends, once per run, the scanner and rules versions, the CI kind, a hashed identity of the account and one yes-or-no fact, and no file, path, finding or repository name; and that `telemetry: "false"` and `invite: "false"` turn off the ping and the dashboard line.
+Tell the user in one sentence that the usage ping is on by default and sends, once per run, a schema number, the scanner and rules versions, the CI kind, a hashed identity of the account and whether the run checked an A2A agent card, and no file, path, finding or repository name; and that `telemetry: "false"` and `invite: "false"` turn off the ping and the dashboard line.
 
 Explain `fetch-depth: 0` in one sentence: the scanner reads the settings and the baseline from the base revision, and a full clone gives it that revision without keeping a token on the runner. The action also works with the checkout defaults, which keep the token.
 
@@ -1243,7 +1244,7 @@ git commit -m "Point scan-before-install to triage-findings (1.7.0)" -- skills/s
 - Modify: `gemini-extension.json:3-4` (version, description)
 - Modify: `.claude-plugin/marketplace.json:3,12` (top-level description, `spellwarden` entry description)
 - Modify: `.cursor-plugin/marketplace.json:8,14` (top-level description, `spellwarden` entry description)
-- Modify: `README.md:3,7` (intro), insert `## Skills` before `:9`, `:33-37` (examples), `:41-46` (commands table), `:48`, insert after `:55` (what it fetches and writes), insert `## Credits` after `:59`
+- Modify: `README.md:3,7` (intro), insert `## Skills` before `:9`, `:33-37` (examples), `:41-46` (commands table), `:48`, insert after `:54` and before `:55`, the "Never by default" bullet (what it fetches and writes), insert `## Credits` after `:59`
 - Modify: `plugins/spellwarden/README.md:3`, insert after `:20`, insert after `:26`
 - Modify: `plugins/spellwarden-cursor/README.md:3`, insert after `:23`, insert after `:29`, `:32`
 - Modify: `CHANGELOG.md` (insert the new entry between `:2` and `:3`)
@@ -1724,7 +1725,7 @@ git commit -m "Release texts for 1.7.0: manifests, READMEs, changelog and SECURI
 
 Spec: sections 6 and 7; decision rows 9, 10, 11, 12, 13, 19, 20, 21, 23.
 
-- [ ] **Step 1: Write the failing test.** Create `tools/test_check.py` with exactly this content (328 lines). It holds every case of spec section 7 (its labels are the spec's) plus sixteen more that keep each further check from being dropped unnoticed. The fixture has its own versions and pins (5.4.3, 9.8.7), so later pin bumps never touch this file, and `check.py` does not read `tools/test_check.py` as a pin file.
+- [ ] **Step 1: Write the failing test.** Create `tools/test_check.py` with exactly this content (331 lines). It holds every case of spec section 7 (its labels are the spec's) plus seventeen more that keep each further check from being dropped unnoticed. The fixture has its own versions and pins (5.4.3, 9.8.7), so later pin bumps never touch this file, and `check.py` does not read `tools/test_check.py` as a pin file.
 
 ````python
 """Tests for tools/check.py. Each case builds a small fixture tree, breaks one thing in it and expects check() to report it.
@@ -2000,6 +2001,9 @@ CASES = [
     ("command without prompt",
      lambda root: write(root, "commands/spellwarden/judge.toml", 'description = "Only this"\n'),
      "needs a description and a prompt"),
+    ("command prompt names no skill",
+     lambda root: edit(root, "commands/spellwarden/judge.toml", "Use the judge-results skill", "Judge the results"),
+     "prompt does not say"),
     ("scanner field malformed",
      lambda root: edit_skill(root, "judge-results", f"  scanner: spellwarden=={PIN}", "  scanner: spellwarden"),
      "metadata.scanner is spellwarden, not"),
@@ -2568,3 +2572,27 @@ Expected: `em dash grep exit=1`. Claim 10's read-through of each skill against s
 - The landing-page repository after the release: `guide-facts/agent-plugin.ts` (`AGENT_PLUGIN_VERSION` 1.7.0, `AGENT_PLUGIN_RELEASED`, `AGENT_PLUGIN_SCANNER_VERSION` 1.28.0) and the `/docs/agent-plugin` page `src/copy/docs/guides/agent-plugin.ts` with its test, describing the four new skills (the owner's rule: every piece of work gets a docs page or a blog post).
 - The owner's pins checklist (`keeping-spellwarden-pins-in-line`): from 1.7.0 a scanner bump in this repository also moves the action commit and tag and the component version in `add-scan-to-ci` and the pre-commit `rev` in `check-before-publish`, in all three copies; `make check` reports a missed one.
 - Claude plugin directory resubmission and the Cursor listing update.
+
+## Fold-in record (review round 1)
+
+Reviewed 2026-12-01 against the tree at `af5352d` and the spec at rev 2. Read and compiled, not run: no task's tests, no `make check` and no worktree. What the review confirmed by reading and by compiling the plan's own blocks in a scratch folder:
+
+- Every Python block and every Python heredoc compiles; the four command files parse as TOML; the six manifests parse as JSON and differ from today's files only in the lines the plan names; the skills' front matter and YAML blocks parse.
+- The line counts hold: skills 123, 104, 85, 127 and 62; READMEs 104, 46 and 44; `tools/check.py` 374.
+- Every required phrase of the acceptance scripts of Tasks 1 to 4 and 6 is in the text the plan gives. Task 5's four changes, applied to the file at `0431e7d`, give exactly the plan's text.
+- The five descriptions are the spec's, 489 to 758 characters, with a highest overlap of 0.25. `USE_WHEN`, the word pattern and `STOP_WORDS` equal `spellwarden_scan/lint.py` at tag v1.28.0.
+- The pins equal `.github/workflows/check.yml:15,43,47`, and the action commit is tag v1.28.0 of the first-party action repository.
+- Each case of `tools/test_check.py` was followed by hand through `check()`: the expected text is in the message that the changed fixture produces.
+- The engine runs a task that names no file after all others, with nothing else live, so Task 8 runs last.
+
+No third-party repository was read. The first-party scanner and action repositories were read at tag v1.28.0.
+
+| Finding | Severity | Disposition | What changed, or why not |
+|---|---|---|---|
+| F1. Task 6 named the root README insert point as "after `:55`". Line 55 is the "Never by default" bullet, and the plan's own README puts the new bullets before it (`diff` of today's file and the plan's text: `54a75,79`). | minor | folded | The Files line of Task 6 now says "insert after `:54` and before `:55`". |
+| F2. Global Constraints did not carry the spec's constraint 9 verbatim: "pull requests or artifacts" and the rebase rule were missing from the list (the rebase rule stood only under the follow-ups). | minor | folded | The spec's sentence is quoted as its own bullet, with one sentence on where it binds. The operational bullet on commits is unchanged. |
+| F3. The usage ping sentence of `add-scan-to-ci` named five things and "one yes-or-no fact". The first-party action README at v1.28.0 says the ping "holds exactly six fields" and names the fact: whether the run checked an A2A agent card. The plan told the builder not to change the sentence's facts while the sentence left one out. | minor | folded | The sentence in Task 4's skill text names all six fields. Row P12 and the note in Task 4 Step 3 say so. The skill with the new sentence was scanned in a scratch folder with scanner 1.28.0 at `--fail-on low`: 0 findings, 0 lint notes, still 127 lines. Every required phrase of Task 4's acceptance script is still present. |
+| F4. Row P4 said that every line of `check.py` left without a test case is defensive. One is not: the check of spec 6.8 that a command's prompt says "Use the <skill> skill" (`check_commands`). No case expected its message, so it could be dropped with every case passing, against claim 2 of spec section 9. | minor | folded | One case added to `tools/test_check.py`, "command prompt names no skill" (331 lines, seventeen cases beyond the spec's list). Row P4 and Task 7 Step 1 give the new counts, and row P4 lists the lines that stay without a case and why. |
+| F5. Task 1's Produces line said that Task 2 names `triage-findings` in text. The `check-content-update` skill text never names it; Task 3's does. | minor | folded | The line now names Tasks 5, 3 and 6. |
+
+No question for the owner was raised in this round.
