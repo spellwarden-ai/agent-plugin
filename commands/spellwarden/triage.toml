@@ -1,0 +1,6 @@
+description = "Judge the findings of a Spellwarden scan: real, false positive or needs a person"
+prompt = """
+Use the triage-findings skill to judge each finding of this scan in its file and context, and report the verdicts as the skill describes: {{args}}
+
+If nothing is named above, ask which scan's findings to look at.
+"""

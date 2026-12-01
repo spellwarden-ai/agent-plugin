@@ -1,0 +1,6 @@
+description = "Check your own skill, plugin or MCP configuration with Spellwarden before a commit or a release"
+prompt = """
+Use the check-before-publish skill to check this content before it is committed or published, and report as the skill describes: {{args}}
+
+If nothing is named above, check the current workspace directory.
+"""

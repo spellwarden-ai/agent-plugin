@@ -1,0 +1,6 @@
+description = "Add a Spellwarden scan of every pull request or merge request to GitHub Actions or GitLab CI"
+prompt = """
+Use the add-scan-to-ci skill to propose a workflow that scans every pull request or merge request, and write it only after the user agrees: {{args}}
+
+If nothing is named above, look at the current workspace directory to find the CI system.
+"""

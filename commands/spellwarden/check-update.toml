@@ -1,0 +1,6 @@
+description = "Check what changed in an update to a skill, plugin, extension or MCP server before you take it"
+prompt = """
+Use the check-content-update skill to compare this update with the approved version, riskiest files first, and report as the skill describes: {{args}}
+
+If nothing is named above, run `lock --check` on the current workspace directory.
+"""

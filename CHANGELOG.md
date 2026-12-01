@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.0 (2026-12-01)
+
+- Four new skills beside `scan-before-install`: `triage-findings` judges each finding in its context and says whether it is real, `check-content-update` reviews what changed before an update and re-pins only with your agreement, `check-before-publish` checks your own skill, plugin or MCP configuration before a commit or a release, and `add-scan-to-ci` writes a GitHub Actions workflow or a GitLab CI include pinned to an exact release. Gemini CLI adds `/spellwarden:triage`, `/spellwarden:check-update`, `/spellwarden:check-publish` and `/spellwarden:add-ci`. `tools/check.py` now checks every skill and every scanner, Action, component and pre-commit pin, and has its own tests. Still runs the scanner `spellwarden==1.28.0`.
+
 ## 1.6.0 (2026-11-28)
 
 - Runs the scanner `spellwarden==1.28.0`, up from 1.27.0. An executable Markdown file whose first line starts with `#!` is now read as a script, and the command's reports group findings in tests and fixtures. The repository's own CI scan uses the Spellwarden action v1.28.0.

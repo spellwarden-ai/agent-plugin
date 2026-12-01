@@ -5,13 +5,13 @@
     "email": "hello@spellwarden.ai"
   },
   "metadata": {
-    "description": "The Spellwarden scanner plugin: scan agent skills, plugins and MCP servers before you install them."
+    "description": "The Spellwarden scanner plugin: scan agent skills, plugins and MCP servers before you install them, judge findings, check updates and your own content, and set up CI."
   },
   "plugins": [
     {
       "name": "spellwarden",
       "source": "plugins/spellwarden-cursor",
-      "description": "Scans agent skills, plugins, marketplaces and MCP servers with the open-source Spellwarden scanner on your machine before you install them, and reports what it found so you can decide."
+      "description": "Scans agent skills, plugins, marketplaces and MCP servers with the open-source Spellwarden scanner on your machine before you install them. Also judges whether findings are real, checks updates and your own content before you publish, and sets up the scan in CI."
     }
   ]
 }
