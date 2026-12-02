@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.0 (2026-12-02)
+
+- Runs the scanner `spellwarden==1.29.0` (68 rules, rules version 2026.12.1), up from 1.28.0. The skill rules give fewer false findings: a structural fact such as a placeholder value or an `rm -rf` of a regenerable directory drops a finding, and a marker an author writes, such as a negation or a heading about attacks, only lowers a finding in a Markdown file to low and never drops one. Nothing in a script is lowered. The repository's own CI scan uses the Spellwarden action v1.29.0.
+
 ## 1.7.0 (2026-12-01)
 
 - Four new skills beside `scan-before-install`: `triage-findings` judges each finding in its context and says whether it is real, `check-content-update` reviews what changed before an update and re-pins only with your agreement, `check-before-publish` checks your own skill, plugin or MCP configuration before a commit or a release, and `add-scan-to-ci` writes a GitHub Actions workflow or a GitLab CI include pinned to an exact release. Gemini CLI adds `/spellwarden:triage`, `/spellwarden:check-update`, `/spellwarden:check-publish` and `/spellwarden:add-ci`. `tools/check.py` now checks every skill and every scanner, Action, component and pre-commit pin, and has its own tests. Still runs the scanner `spellwarden==1.28.0`.
