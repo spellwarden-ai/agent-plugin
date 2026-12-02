@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.0 (2026-12-02)
+
+- Runs the scanner `spellwarden==1.29.1` (68 rules, rules version 2026.12.2), up from 1.29.0. A finding lowered by a negation or a teaching context is still shown as low but fails `--fail-on` at its original severity, a negation lowers only the phrase it governs, and more symbolic-link cases are refused. The repository's own CI scan uses the Spellwarden action v1.29.1.
+
 ## 1.8.0 (2026-12-02)
 
 - Runs the scanner `spellwarden==1.29.0` (68 rules, rules version 2026.12.1), up from 1.28.0. The skill rules give fewer false findings: a structural fact such as a placeholder value or an `rm -rf` of a regenerable directory drops a finding, and a marker an author writes, such as a negation or a heading about attacks, only lowers a finding in a Markdown file to low and never drops one. Nothing in a script is lowered. The repository's own CI scan uses the Spellwarden action v1.29.0.
