@@ -3,9 +3,9 @@ name: add-scan-to-ci
 description: Use when the user wants Spellwarden to run on every pull request or merge request in GitHub Actions or GitLab CI, or wants its findings in code scanning or the merge request widget, with requests such as "add Spellwarden to CI", "scan pull requests for risky skills" or "set up the GitLab component". Writes a workflow that runs the Spellwarden action or GitLab component pinned to an exact release. Not for a one-off scan on this machine (use scan-before-install or check-before-publish).
 license: Apache-2.0
 metadata:
-  version: 1.9.0
+  version: 1.10.0
   author: Spellwarden
-  scanner: spellwarden==1.29.1
+  scanner: spellwarden==1.30.0
 ---
 
 # Add the scan to CI
@@ -14,10 +14,10 @@ Use this skill to run the Spellwarden scanner on every pull request in GitHub Ac
 
 ## 1. Pick the runner
 
-The scanner is the Python package `spellwarden`, pinned to version 1.29.1. This skill uses it on this machine for the check in step 6. Use the first of these that is installed:
+The scanner is the Python package `spellwarden`, pinned to version 1.30.0. This skill uses it on this machine for the check in step 6. Use the first of these that is installed:
 
-1. `uvx spellwarden==1.29.1 <command>`
-2. `pipx run --spec spellwarden==1.29.1 spellwarden <command>`
+1. `uvx spellwarden==1.30.0 <command>`
+2. `pipx run --spec spellwarden==1.30.0 spellwarden <command>`
 
 If neither `uv` nor `pipx` is installed, tell the user and stop. Do not install a tool without asking. In the rest of this skill, `spellwarden <command>` means the chosen runner followed by the command.
 
@@ -45,7 +45,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: spellwarden-ai/scan@cf8bbb84154b91ea602a217018621898aa6ba059  # v1.29.1
+      - uses: spellwarden-ai/scan@84cb6fa38d60896ac0f4310ba4f9317c65aa1c77  # v1.30.0
         with:
           fail-on: high
 ```
@@ -72,7 +72,7 @@ Read `.gitlab-ci.yml` first. Propose adding:
 
 ```yaml
 include:
-  - component: gitlab.com/spellwarden-ai/scan/scan@1.29.1
+  - component: gitlab.com/spellwarden-ai/scan/scan@1.30.0
     inputs:
       fail-on: high
 ```

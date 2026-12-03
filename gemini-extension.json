@@ -1,5 +1,5 @@
 {
   "name": "spellwarden",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "description": "Scan agent skills, extensions and MCP servers with the open-source Spellwarden scanner before you install them, judge findings, check updates and your own content, and set up CI. Adds /spellwarden:scan, /spellwarden:workstation, /spellwarden:triage, /spellwarden:check-update, /spellwarden:check-publish and /spellwarden:add-ci."
 }

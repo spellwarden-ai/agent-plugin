@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.10.0 (2026-12-03)
+
+- Runs the scanner `spellwarden==1.30.0` (68 rules, rules version 2026.12.3), up from 1.29.1. Skill repositories get fewer false findings where a structural fact shows nothing is sent or read, and the skill rules now catch `irm <url> | iex`, a decode-and-run written as inline code, injection text in Unicode tag characters and writes that turn on Codex hooks. A linked folder above an instruction folder (such as `.claude -> x`) is now an error that leaves the scan incomplete (exit 2) unless `--follow-links` is given or the link is excluded. The repository's own CI scan uses the Spellwarden action v1.30.0.
+
 ## 1.9.0 (2026-12-02)
 
 - Runs the scanner `spellwarden==1.29.1` (68 rules, rules version 2026.12.2), up from 1.29.0. A finding lowered by a negation or a teaching context is still shown as low but fails `--fail-on` at its original severity, a negation lowers only the phrase it governs, and more symbolic-link cases are refused. The repository's own CI scan uses the Spellwarden action v1.29.1.
