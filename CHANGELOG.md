@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.12.0 (2026-12-04)
+
+- Runs the scanner `spellwarden==1.31.0` (70 rules, rules version 2026.12.5), up from 1.30.1. A scan also reads the MCP servers that LangChain, LangGraph and OpenAI Agents SDK code declares; a repository without such code gets the same report as with 1.30.1. With `--osv` or `--osv-db` a scan also reports known vulnerabilities and malicious packages among the npm and PyPI packages a repository pins or a server launches (two new rules, `SW-DEP-001` and `SW-DEP-002`); without either option it makes no network call and reports nothing of them. A policy pack also exports to agentgateway, and `spellwarden guard`, set as a stdio MCP server's command, withholds every tool definition the lock file does not approve. The repository's own CI scan uses the Spellwarden action v1.31.0.
+
 ## 1.11.0 (2026-12-04)
 
 - Runs the scanner `spellwarden==1.30.1` (68 rules, rules version 2026.12.4), up from 1.30.0. CI and connected mode now identify a skill with a linked folder the way the hosted registry does, instead of calling it unhashable. The text, Markdown and HTML reports end with a link for reporting a false alarm or a miss. The skill rules catch more forms: a decode-and-run in an untagged or indented code block, PowerShell's `iex $(irm <url>)` and its hook forms, `codex features enable codex_hooks`, and Unicode tag characters in MCP tool descriptions and agent cards. An instruction file that is a link to another link is now an error that leaves the scan incomplete (exit 2) unless `--follow-links` reads the chain. The repository's own CI scan uses the Spellwarden action v1.30.1.
