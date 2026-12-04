@@ -16,7 +16,8 @@ VERSION = "5.4.3"
 PIN = "9.8.7"
 ACTION = "0123456789abcdef0123456789abcdef01234567"
 CHECKOUT = "fedcba9876543210fedcba9876543210fedcba98"
-COPIES = ("skills", "plugins/spellwarden/skills", "plugins/spellwarden-cursor/skills")
+COPIES = ("skills", "plugins/spellwarden/skills", "plugins/spellwarden-cursor/skills", "plugins/spellwarden-portable/skills")
+PORTABLE_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 PLUGIN_DESCRIPTION = "Scans fixture content before you install it."
 
 DESCRIPTIONS = {
@@ -65,9 +66,21 @@ def write_fixture(root):
     for name in DESCRIPTIONS:
         for copy in COPIES:
             write(root, f"{copy}/{name}/SKILL.md", skill_text(name))
-    plugin = {"name": "spellwarden", "version": VERSION, "description": PLUGIN_DESCRIPTION}
+    plugin = {"name": "spellwarden", "version": VERSION, "description": PLUGIN_DESCRIPTION,
+              "repository": "https://example.org/fixture"}
     write_json(root, "plugins/spellwarden/.claude-plugin/plugin.json", plugin)
     write_json(root, "plugins/spellwarden-cursor/.cursor-plugin/plugin.json", plugin)
+    write_json(root, "plugins/spellwarden-portable/plugin.json", {
+        "$schema": PORTABLE_SCHEMA, "name": "spellwarden", "version": VERSION, "description": PLUGIN_DESCRIPTION,
+        "author": {"name": "Spellwarden"}, "license": "Apache-2.0", "keywords": ["security"],
+        "repository": "https://example.org/fixture",
+        "extensions": {"com.openai": {"interface": {
+            "displayName": "Fixture", "shortDescription": "Scans fixtures.", "composerIcon": "./assets/icon.png"}}}})
+    write(root, "plugins/spellwarden-portable/SECURITY.md", "Report privately.\n")
+    (root / "plugins/spellwarden-portable/assets").mkdir(parents=True)
+    (root / "plugins/spellwarden-portable/assets/icon.png").write_bytes(b"\x89PNG fixture")
+    write(root, "plugins/spellwarden-portable/LICENSE", "Apache-2.0\n")
+    write(root, "plugins/spellwarden-portable/README.md", f"Runs `uvx spellwarden=={PIN}`.\n")
     write_json(root, "plugins/spellwarden-install-guard/.claude-plugin/plugin.json",
                {"name": "spellwarden-install-guard", "version": VERSION})
     write_json(root, "plugins/spellwarden-install-guard/hooks/hooks.json", {"hooks": {}})
@@ -283,6 +296,63 @@ CASES = [
     ("scanner field malformed",
      lambda root: edit_skill(root, "judge-results", f"  scanner: spellwarden=={PIN}", "  scanner: spellwarden"),
      "metadata.scanner is spellwarden, not"),
+    ("portable copy differs",
+     lambda root: edit(root, "plugins/spellwarden-portable/skills/judge-results/SKILL.md", "Judge each", "Judge every"),
+     "plugins/spellwarden-portable/skills/judge-results/SKILL.md differs"),
+    ("portable version",
+     lambda root: edit_json(root, "plugins/spellwarden-portable/plugin.json", lambda v: v.update(version="0.0.1")),
+     "Agent Plugins plugin.json version is 0.0.1"),
+    ("portable schema",
+     lambda root: edit_json(root, "plugins/spellwarden-portable/plugin.json", lambda v: v.pop("$schema")),
+     "$schema is None"),
+    ("portable field the schema refuses",
+     lambda root: edit_json(root, "plugins/spellwarden-portable/plugin.json", lambda v: v.update(icon="./icon.png")),
+     "fields the 1.0.0 schema refuses: ['icon']"),
+    ("portable name pattern",
+     lambda root: edit_json(root, "plugins/spellwarden-portable/plugin.json", lambda v: v.update(name="Spell--warden")),
+     "does not match the 1.0.0 schema's name pattern"),
+    ("portable author field",
+     lambda root: edit_json(root, "plugins/spellwarden-portable/plugin.json",
+                            lambda v: v.update(author={"name": "Spellwarden", "role": "x"})),
+     "author must be an object"),
+    ("portable description",
+     lambda root: edit_json(root, "plugins/spellwarden-portable/plugin.json", lambda v: v.update(description="Other.")),
+     "description differs from the Claude plugin.json"),
+    ("portable extra file",
+     lambda root: write(root, "plugins/spellwarden-portable/hooks.json", "{}\n"),
+     "plugins/spellwarden-portable holds ['hooks.json']"),
+    ("portable README pin",
+     lambda root: append(root, "plugins/spellwarden-portable/README.md", "Or `spellwarden==9.8.6`.\n"),
+     "plugins/spellwarden-portable/README.md pins spellwarden==9.8.6"),
+    ("portable field not a string",
+     lambda root: edit_json(root, "plugins/spellwarden-portable/plugin.json", lambda v: v.update(homepage=7)),
+     "homepage is not a string"),
+    ("portable keywords",
+     lambda root: edit_json(root, "plugins/spellwarden-portable/plugin.json", lambda v: v.update(keywords="security")),
+     "keywords must be a list of strings"),
+    ("portable extensions shape",
+     lambda root: edit_json(root, "plugins/spellwarden-portable/plugin.json", lambda v: v.update(extensions={"x": 1})),
+     "extensions must map namespaces to objects"),
+    ("portable license",
+     lambda root: edit_json(root, "plugins/spellwarden-portable/plugin.json", lambda v: v.update(license="MIT")),
+     "license is MIT, not Apache-2.0"),
+    ("portable name differs",
+     lambda root: edit_json(root, "plugins/spellwarden-portable/plugin.json", lambda v: v.update(name="other")),
+     "name is other, the Claude plugin's is spellwarden"),
+    ("portable repository",
+     lambda root: edit_json(root, "plugins/spellwarden-portable/plugin.json", lambda v: v.update(repository="x")),
+     "repository is x, the Claude plugin's is"),
+    ("portable codex interface",
+     lambda root: edit_json(root, "plugins/spellwarden-portable/plugin.json",
+                            lambda v: v["extensions"]["com.openai"]["interface"].pop("shortDescription")),
+     "interface.shortDescription is missing"),
+    ("portable icon file",
+     lambda root: (root / "plugins/spellwarden-portable/assets/icon.png").unlink(),
+     "composerIcon ./assets/icon.png is not a file"),
+    ("portable icon path",
+     lambda root: edit_json(root, "plugins/spellwarden-portable/plugin.json",
+                            lambda v: v["extensions"]["com.openai"]["interface"].update(composerIcon="../x/icon.png")),
+     "composerIcon is ../x/icon.png, not ./assets/icon.png"),
     ("cursor marketplace source",
      lambda root: edit_json(root, ".cursor-plugin/marketplace.json",
                             lambda v: v["plugins"][0].update(source="plugins/spellwarden")),

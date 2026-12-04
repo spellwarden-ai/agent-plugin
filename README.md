@@ -4,7 +4,7 @@ Check an agent skill, plugin, marketplace, extension or MCP server before you in
 
 The scanner checks skills, Claude Code plugins and marketplaces, hooks, MCP client configurations, instruction files such as `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`, and A2A agent cards against its published rules, each mapped to the OWASP lists for agents and MCP. It reads files and never runs what it reads. A passed scan means that no rule found a problem; it does not prove the content is safe.
 
-The same repository is a Gemini CLI extension (at its root), a Cursor plugin (`plugins/spellwarden-cursor`, listed in `.cursor-plugin/marketplace.json`) and a Claude Code marketplace with two plugins: `spellwarden`, the scanner skills (`plugins/spellwarden`), and `spellwarden-install-guard`, an optional confirmation hook (`plugins/spellwarden-install-guard`).
+The same repository is a Gemini CLI extension (at its root), a Cursor plugin (`plugins/spellwarden-cursor`, listed in `.cursor-plugin/marketplace.json`), a portable [Agent Plugins](https://agent-plugins.org/) 1.0.0 plugin (`plugins/spellwarden-portable`) and a Claude Code marketplace with two plugins: `spellwarden`, the scanner skills (`plugins/spellwarden`), and `spellwarden-install-guard`, an optional confirmation hook (`plugins/spellwarden-install-guard`).
 
 ## Skills
 
@@ -35,6 +35,10 @@ You also need [uv](https://docs.astral.sh/uv/) or [pipx](https://pipx.pypa.io/) 
 **Cursor**
 
 From the Cursor Marketplace: open **Customize**, search for **Spellwarden** and select **Install**. Before the listing is live, copy `plugins/spellwarden-cursor` into `~/.cursor/plugins/local/spellwarden` and reload the window; [its README](plugins/spellwarden-cursor/README.md) has the commands.
+
+**A client that reads Agent Plugins 1.0.0**
+
+Install the folder `plugins/spellwarden-portable` of this repository at a release tag; [its README](plugins/spellwarden-portable/README.md) explains it.
 
 ## Use it
 

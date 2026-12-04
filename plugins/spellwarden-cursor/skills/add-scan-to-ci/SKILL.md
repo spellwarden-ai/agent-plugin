@@ -3,7 +3,7 @@ name: add-scan-to-ci
 description: Use when the user wants Spellwarden to run on every pull request or merge request in GitHub Actions or GitLab CI, or wants its findings in code scanning or the merge request widget, with requests such as "add Spellwarden to CI", "scan pull requests for risky skills" or "set up the GitLab component". Writes a workflow that runs the Spellwarden action or GitLab component pinned to an exact release. Not for a one-off scan on this machine (use scan-before-install or check-before-publish).
 license: Apache-2.0
 metadata:
-  version: 1.12.0
+  version: 1.13.0
   author: Spellwarden
   scanner: spellwarden==1.31.0
 ---

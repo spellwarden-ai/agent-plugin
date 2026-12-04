@@ -3,7 +3,7 @@ name: check-content-update
 description: Use when an installed skill, plugin, marketplace, extension or MCP server is about to be updated, when `spellwarden lock --check` or `scan --locked` exits 3, or when the user asks "what changed in this update", "is the new version safe to take" or "why is the lock file stale". Compares the new version with the approved one, riskiest files first, and re-pins only with the user's agreement. Not for content installed for the first time (use scan-before-install) or for the user's own content (use check-before-publish).
 license: Apache-2.0
 metadata:
-  version: 1.12.0
+  version: 1.13.0
   author: Spellwarden
   scanner: spellwarden==1.31.0
 ---

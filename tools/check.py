@@ -47,10 +47,22 @@ COMMAND_SKILL = re.compile(r"Use the ([a-z0-9-]+) skill")
 # The Claude directory takes the skill plugin as plugins/spellwarden. It accepts no hooks, scripts or `network` field
 # from an organisation that isn't Verified, so the skill plugin holds only Markdown, its manifest, its icon and the
 # license. Gemini CLI reads skills/ at the root; Cursor reads plugins/spellwarden-cursor.
+# Clients that read Agent Plugins 1.0.0 (github/awesome-copilot's external plugins, awesome-codex-plugins) take plugins/spellwarden-portable:
+# plugin.json at the folder's root, skills/ beside it. Kept out of plugins/spellwarden so the Claude directory folder keeps its list.
 DIRECTORY = "plugins/spellwarden"
 DIRECTORY_FILES = {".claude-plugin/plugin.json", "README.md", "LICENSE", "assets/icon.png"}
 FORBIDDEN_FIELDS = ("hooks", "network", "mcpServers", "commands", "agents", "lspServers", "monitors")
-COPIES = ("plugins/spellwarden/skills", "plugins/spellwarden-cursor/skills")
+COPIES = ("plugins/spellwarden/skills", "plugins/spellwarden-cursor/skills", "plugins/spellwarden-portable/skills")
+PORTABLE = "plugins/spellwarden-portable"
+PORTABLE_FILES = {"plugin.json", "README.md", "LICENSE", "SECURITY.md", "assets/icon.png"}
+# awesome-codex-plugins reads a portable manifest's display data only from extensions["com.openai"].interface.
+PORTABLE_INTERFACE = ("displayName", "shortDescription", "composerIcon")
+# The fields of https://agent-plugins.org/schemas/1.0.0/plugin.schema.json (additionalProperties false at both levels).
+PORTABLE_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+PORTABLE_FIELDS = {"$schema", "name", "version", "description", "author", "homepage", "repository", "license", "keywords",
+                   "extensions"}
+PORTABLE_AUTHOR_FIELDS = {"name", "email", "url"}
+PORTABLE_NAME = re.compile(r"(?!.*(?:--|\.\.))[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?")
 
 
 def read_text(root, rel, problems):
@@ -96,7 +108,7 @@ def files_under(folder):
 
 
 def check_skill_set(root, problems):
-    """6.3: the skill folders under skills/, each with one SKILL.md, copied byte for byte into both plugins."""
+    """6.3: the skill folders under skills/, each with one SKILL.md, copied byte for byte into every plugin folder."""
     base = root / "skills"
     if not base.is_dir():
         problems.append("skills/ is missing")
@@ -265,6 +277,58 @@ def check_commands(root, names, gemini, problems):
             problems.append(f"gemini-extension.json description does not name /spellwarden:{stem}")
 
 
+def check_portable(root, portable, plugin, names, problems):
+    """plugins/spellwarden-portable holds an Agent Plugins 1.0.0 manifest that its schema accepts, the README,
+    the license and the skills, and nothing else; its name and description are the Claude plugin's."""
+    where = f"{PORTABLE}/plugin.json"
+    if not portable:
+        return
+    if portable.get("$schema") != PORTABLE_SCHEMA:
+        problems.append(f"{where} $schema is {portable.get('$schema')}, not {PORTABLE_SCHEMA}")
+    extra = sorted(set(portable) - PORTABLE_FIELDS)
+    if extra:
+        problems.append(f"{where} has fields the 1.0.0 schema refuses: {extra}")
+    name = portable.get("name")
+    if not isinstance(name, str) or len(name) > 64 or not PORTABLE_NAME.fullmatch(name):
+        problems.append(f"{where} name {name!r} does not match the 1.0.0 schema's name pattern")
+    elif name != plugin.get("name"):
+        problems.append(f"{where} name is {name}, the Claude plugin's is {plugin.get('name')}")
+    for field in ("version", "description", "homepage", "repository", "license"):
+        if field in portable and not isinstance(portable[field], str):
+            problems.append(f"{where} {field} is not a string")
+    author = portable.get("author", {})
+    if not isinstance(author, dict) or set(author) - PORTABLE_AUTHOR_FIELDS or not all(
+            isinstance(value, str) for value in author.values()):
+        problems.append(f"{where} author must be an object of name, email and url strings")
+    keywords = portable.get("keywords", [])
+    if not isinstance(keywords, list) or not all(isinstance(word, str) for word in keywords):
+        problems.append(f"{where} keywords must be a list of strings")
+    if "extensions" in portable and not (isinstance(portable["extensions"], dict) and all(
+            isinstance(value, dict) for value in portable["extensions"].values())):
+        problems.append(f"{where} extensions must map namespaces to objects")
+    if portable.get("description") != plugin.get("description"):
+        problems.append(f"{where} description differs from the Claude plugin.json")
+    if portable.get("license") != "Apache-2.0":
+        problems.append(f"{where} license is {portable.get('license')}, not Apache-2.0")
+    if portable.get("repository") != plugin.get("repository"):
+        problems.append(f"{where} repository is {portable.get('repository')}, the Claude plugin's is {plugin.get('repository')}")
+    extensions = portable.get("extensions") if isinstance(portable.get("extensions"), dict) else {}
+    openai = extensions.get("com.openai") if isinstance(extensions.get("com.openai"), dict) else {}
+    interface = openai.get("interface") if isinstance(openai.get("interface"), dict) else {}
+    for field in PORTABLE_INTERFACE:
+        if not isinstance(interface.get(field), str) or not interface.get(field).strip():
+            problems.append(f"{where} extensions.com.openai.interface.{field} is missing (awesome-codex-plugins needs it)")
+    icon = interface.get("composerIcon")
+    if isinstance(icon, str) and icon.strip() and icon != "./assets/icon.png":
+        problems.append(f"{where} composerIcon is {icon}, not ./assets/icon.png (the codex list refuses paths outside the folder)")
+    elif isinstance(icon, str) and icon.strip() and not (root / PORTABLE / icon).is_file():
+        problems.append(f"{where} composerIcon {icon} is not a file in {PORTABLE}")
+    allowed = PORTABLE_FILES | {f"skills/{skill}/SKILL.md" for skill in names}
+    present = files_under(root / PORTABLE) if (root / PORTABLE).is_dir() else set()
+    if present != allowed:
+        problems.append(f"{PORTABLE} holds {sorted(present ^ allowed)} beyond or short of its list")
+
+
 def check(root):
     """Every check of this repository, run on the tree at root. Returns the problems; reads nothing outside root."""
     root = pathlib.Path(root)
@@ -272,6 +336,7 @@ def check(root):
     plugin = read_json(root, "plugins/spellwarden/.claude-plugin/plugin.json", problems)
     cursor = read_json(root, "plugins/spellwarden-cursor/.cursor-plugin/plugin.json", problems)
     guard = read_json(root, "plugins/spellwarden-install-guard/.claude-plugin/plugin.json", problems)
+    portable = read_json(root, f"{PORTABLE}/plugin.json", problems)
     gemini = read_json(root, "gemini-extension.json", problems)
     market = read_json(root, ".claude-plugin/marketplace.json", problems)
     cursor_market = read_json(root, ".cursor-plugin/marketplace.json", problems)
@@ -310,6 +375,7 @@ def check(root):
         ("gemini-extension.json version", gemini.get("version")),
         ("spellwarden-install-guard plugin.json version", guard.get("version")),
         ("Cursor plugin.json version", cursor.get("version")),
+        ("Agent Plugins plugin.json version", portable.get("version")),
         ("CHANGELOG.md first entry", first_entry and first_entry.group(1)),
     ] + [(f"skills/{name}/SKILL.md metadata.version", fields[name]["version"]) for name in sorted(fields)]
     for where, value in checks:
@@ -366,6 +432,9 @@ def check(root):
     read_json(root, "plugins/spellwarden-install-guard/hooks/hooks.json", problems)
     if (root / "hooks/hooks.json").exists() or (root / ".claude-plugin/plugin.json").exists():
         problems.append("the root must hold no Claude plugin or hooks/hooks.json (Gemini CLI reads hooks/hooks.json)")
+
+    # The portable Agent Plugins 1.0.0 folder (CHANGELOG 1.13.0).
+    check_portable(root, portable, plugin, names, problems)
     return problems
 
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.13.0 (2026-12-04)
+
+- The plugin also comes in the portable Agent Plugins 1.0.0 format, in `plugins/spellwarden-portable`: a `plugin.json` manifest, the same five skills byte for byte, the icon and a `SECURITY.md`, for clients that read that format. The manifest also carries the display name, short description and icon that awesome-codex-plugins reads from `extensions.com.openai.interface`. `tools/check.py` checks its manifest against the 1.0.0 schema's fields and keeps its skills identical to `skills/`. Still runs the scanner `spellwarden==1.31.0`.
+
 ## 1.12.0 (2026-12-04)
 
 - Runs the scanner `spellwarden==1.31.0` (70 rules, rules version 2026.12.5), up from 1.30.1. A scan also reads the MCP servers that LangChain, LangGraph and OpenAI Agents SDK code declares; a repository without such code gets the same report as with 1.30.1. With `--osv` or `--osv-db` a scan also reports known vulnerabilities and malicious packages among the npm and PyPI packages a repository pins or a server launches (two new rules, `SW-DEP-001` and `SW-DEP-002`); without either option it makes no network call and reports nothing of them. A policy pack also exports to agentgateway, and `spellwarden guard`, set as a stdio MCP server's command, withholds every tool definition the lock file does not approve. The repository's own CI scan uses the Spellwarden action v1.31.0.

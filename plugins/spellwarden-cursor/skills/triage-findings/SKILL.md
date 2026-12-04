@@ -3,7 +3,7 @@ name: triage-findings
 description: Use when a Spellwarden scan has reported findings and the user asks whether they are real, how to fix one or how to accept one, with requests such as "are these findings real", "is this a false positive", "how do I fix SW-SKL-007" or "accept this finding". Reads each finding in its file and context, and gives one verdict per finding with the quoted line as evidence. Not for a first scan before an install (use scan-before-install) or for reviewing what an update changed (use check-content-update).
 license: Apache-2.0
 metadata:
-  version: 1.12.0
+  version: 1.13.0
   author: Spellwarden
   scanner: spellwarden==1.31.0
 ---

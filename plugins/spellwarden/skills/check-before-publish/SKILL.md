@@ -3,7 +3,7 @@ name: check-before-publish
 description: Use when the user writes, edits, commits, publishes or releases their own skill, plugin, marketplace, extension, MCP server configuration or agent instruction file, with requests such as "check my skill before I publish it", "is my plugin ready to release" or "review my AGENTS.md before I commit". Runs the scanner on the user's own repository, then checks what a pattern scanner cannot, such as whether the description matches the behaviour and each permission serves the stated purpose. Not for content written by someone else (use scan-before-install) or for setting up the scan in CI (use add-scan-to-ci).
 license: Apache-2.0
 metadata:
-  version: 1.12.0
+  version: 1.13.0
   author: Spellwarden
   scanner: spellwarden==1.31.0
 ---
