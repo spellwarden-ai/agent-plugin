@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.14.0 (2026-12-05)
+
+- Runs the scanner `spellwarden==1.31.1` (70 rules, rules version 2026.12.5, both unchanged), up from 1.31.0. Without `--osv` or `--osv-db` a scan gives the same report as with 1.31.0. With either option, the manifests and lock files of ecosystems the dependency lookup does not cover (Go, Rust, Ruby, PHP, Java and Kotlin, .NET, Swift, Dart, Elixir and Erlang, Deno, Conda and Pixi) now each give an `osv_not_looked_up` notice and the lookup is reported incomplete, instead of passing in silence. The repository's own CI scan uses the Spellwarden action v1.31.1.
+
 ## 1.13.0 (2026-12-04)
 
 - The plugin also comes in the portable Agent Plugins 1.0.0 format, in `plugins/spellwarden-portable`: a `plugin.json` manifest, the same five skills byte for byte, the icon and a `SECURITY.md`, for clients that read that format. The manifest also carries the display name, short description and icon that awesome-codex-plugins reads from `extensions.com.openai.interface`. `tools/check.py` checks its manifest against the 1.0.0 schema's fields and keeps its skills identical to `skills/`. Still runs the scanner `spellwarden==1.31.0`.
