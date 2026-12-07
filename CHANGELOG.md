@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.15.0 (2026-12-07)
+
+- Runs the scanner `spellwarden==1.32.0` (70 rules, rules version 2026.12.6, rule set unchanged), up from 1.31.1. The scanner now ships a list of reviewed lines: list 1 holds two exact lines of SW-SKL-001 in two default Claude skills (RL-0001 and RL-0002), and a report accepts their findings by default and marks them as reviewed. `--no-reviewed`, `SPELLWARDEN_REVIEWED=false` or `reviewed: false` in `.spellwarden/config.yml` counts them again, and `baseline add --all` skips them and says how many. A repository without those lines gets the same report as with 1.31.1. The repository's own CI scan uses the Spellwarden action v1.32.0.
+
 ## 1.14.0 (2026-12-05)
 
 - Runs the scanner `spellwarden==1.31.1` (70 rules, rules version 2026.12.5, both unchanged), up from 1.31.0. Without `--osv` or `--osv-db` a scan gives the same report as with 1.31.0. With either option, the manifests and lock files of ecosystems the dependency lookup does not cover (Go, Rust, Ruby, PHP, Java and Kotlin, .NET, Swift, Dart, Elixir and Erlang, Deno, Conda and Pixi) now each give an `osv_not_looked_up` notice and the lookup is reported incomplete, instead of passing in silence. The repository's own CI scan uses the Spellwarden action v1.31.1.
