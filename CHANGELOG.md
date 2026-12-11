@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.16.0 (2026-12-12)
+
+- Runs the scanner `spellwarden==1.33.0` (72 rules, rules version 2026.12.7), up from 1.32.0. Two skill rules are added: SW-SKL-041 (Python bytecode that can run instead of, or without, the shipped source) and SW-SKL-042 (a disguised or hidden archive, or a document carrying a script). A scan now also reads the compiled Python files of each skill, the members of documents and disguised archives, and document text, and reads text that 1.32.0 skipped as binary, so a scan of a repository holding them takes longer. With the default `--fail-on high`, a finding of medium severity alone does not fail the run. The repository's own CI scan uses the Spellwarden action v1.33.0.
+
 ## 1.15.0 (2026-12-07)
 
 - Runs the scanner `spellwarden==1.32.0` (70 rules, rules version 2026.12.6, rule set unchanged), up from 1.31.1. The scanner now ships a list of reviewed lines: list 1 holds two exact lines of SW-SKL-001 in two default Claude skills (RL-0001 and RL-0002), and a report accepts their findings by default and marks them as reviewed. `--no-reviewed`, `SPELLWARDEN_REVIEWED=false` or `reviewed: false` in `.spellwarden/config.yml` counts them again, and `baseline add --all` skips them and says how many. A repository without those lines gets the same report as with 1.31.1. The repository's own CI scan uses the Spellwarden action v1.32.0.
