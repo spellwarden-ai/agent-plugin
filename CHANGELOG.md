@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.17.0 (2026-12-15)
+
+- Runs the scanner `spellwarden==1.34.0` (74 rules, rules version 2026.12.8), up from 1.33.0. Two skill rules are added at low severity: SW-SKL-039 (prints or writes every environment variable) and SW-SKL-040 (changes where packages install from, or turns off their integrity checks); no finding of either fails a run with the default `--fail-on high`. Shell, Python, JavaScript and TypeScript are now read through syntax trees, and SW-SKL-002 judges a hidden character by what it can do: a joiner or zero-width space a script needs is no finding, and a stray one is medium. A new setting `package_sources` (`--package-source`) accepts package hosts; scanners up to 1.33.x end with exit 2 on that key. The repository's own CI scan uses the Spellwarden action v1.34.0.
+
 ## 1.16.0 (2026-12-12)
 
 - Runs the scanner `spellwarden==1.33.0` (72 rules, rules version 2026.12.7), up from 1.32.0. Two skill rules are added: SW-SKL-041 (Python bytecode that can run instead of, or without, the shipped source) and SW-SKL-042 (a disguised or hidden archive, or a document carrying a script). A scan now also reads the compiled Python files of each skill, the members of documents and disguised archives, and document text, and reads text that 1.32.0 skipped as binary, so a scan of a repository holding them takes longer. With the default `--fail-on high`, a finding of medium severity alone does not fail the run. The repository's own CI scan uses the Spellwarden action v1.33.0.
