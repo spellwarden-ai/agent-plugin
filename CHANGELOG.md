@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.18.0 (2026-12-16)
+
+- Runs the scanner `spellwarden==1.35.0` (74 rules, rules version 2026.12.9, rule set unchanged), up from 1.34.0. No rule is added or removed and no id, title, fix sentence or default severity changes. A scan now also reads Make files (`Makefile`, `*.mk` and the make fences of Markdown), Dockerfile `RUN <<EOF` heredocs, a shell fed its script on standard input, more JavaScript forms over `process.env`, and the command strings of `package.json` scripts and agent hooks, so SW-SKL-039 and SW-SKL-040 can report more at low severity; no finding of either fails a run with the default `--fail-on high`. SW-SKL-002 no longer reports a zero-width space that escapes a fence inside a blockquote, and a Python file with the `undefined` coding line is unreadable instead of crashing the scan on Python 3.14. The repository's own CI scan uses the Spellwarden action v1.35.0.
+
 ## 1.17.0 (2026-12-15)
 
 - Runs the scanner `spellwarden==1.34.0` (74 rules, rules version 2026.12.8), up from 1.33.0. Two skill rules are added at low severity: SW-SKL-039 (prints or writes every environment variable) and SW-SKL-040 (changes where packages install from, or turns off their integrity checks); no finding of either fails a run with the default `--fail-on high`. Shell, Python, JavaScript and TypeScript are now read through syntax trees, and SW-SKL-002 judges a hidden character by what it can do: a joiner or zero-width space a script needs is no finding, and a stray one is medium. A new setting `package_sources` (`--package-source`) accepts package hosts; scanners up to 1.33.x end with exit 2 on that key. The repository's own CI scan uses the Spellwarden action v1.34.0.
