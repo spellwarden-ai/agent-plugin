@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.20.0 (2026-12-17)
+
+- Runs the scanner `spellwarden==1.37.0` (75 rules, rules version 2026.12.10), up from 1.36.0. One rule is new, SW-ADV-001 (critical): a skill or an MCP server whose exact content a published Spellwarden advisory lists. The scanner compares offline, and the release ships no advisory yet. The hook rules now read a hook's arguments as well as its command, so SW-CFG-005, SW-CFG-006 and SW-CFG-007 can report a remote script run through `args`. The repository's own CI scan uses the Spellwarden action v1.37.0.
+
 ## 1.19.0 (2026-12-17)
 
 - Runs the scanner `spellwarden==1.36.0` (74 rules, rules version 2026.12.9, rule set unchanged), up from 1.35.0. The scanner now closes two ways in which a hostile repository could make a scan run a program. The repository's own CI scan uses the Spellwarden action v1.36.0.
