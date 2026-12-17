@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.19.0 (2026-12-17)
+
+- Runs the scanner `spellwarden==1.36.0` (74 rules, rules version 2026.12.9, rule set unchanged), up from 1.35.0. The scanner now closes two ways in which a hostile repository could make a scan run a program. The repository's own CI scan uses the Spellwarden action v1.36.0.
+
 ## 1.18.0 (2026-12-16)
 
 - Runs the scanner `spellwarden==1.35.0` (74 rules, rules version 2026.12.9, rule set unchanged), up from 1.34.0. No rule is added or removed and no id, title, fix sentence or default severity changes. A scan now also reads Make files (`Makefile`, `*.mk` and the make fences of Markdown), Dockerfile `RUN <<EOF` heredocs, a shell fed its script on standard input, more JavaScript forms over `process.env`, and the command strings of `package.json` scripts and agent hooks, so SW-SKL-039 and SW-SKL-040 can report more at low severity; no finding of either fails a run with the default `--fail-on high`. SW-SKL-002 no longer reports a zero-width space that escapes a fence inside a blockquote, and a Python file with the `undefined` coding line is unreadable instead of crashing the scan on Python 3.14. The repository's own CI scan uses the Spellwarden action v1.35.0.
