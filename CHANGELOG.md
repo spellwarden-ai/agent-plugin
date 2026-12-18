@@ -1,8 +1,12 @@
 # Changelog
 
+## 1.22.0 (2026-12-18)
+
+- Runs the scanner `spellwarden==1.39.0`, up from 1.38.0. Scanner 1.38.1 withdrew both changes of 1.38.0: SW-SKL-019 reports a prose line that only names the fetch tool at medium again, with no lowering, and `npm install && npm test` is reported as an unpinned install again. SW-SKL-009 now also reports a scoped npm name given in quotes, such as `npm install "@scope/pkg"`, which the quote had hidden. The repository's own CI scan uses the Spellwarden action v1.39.0.
+
 ## 1.21.0 (2026-12-18)
 
-- Runs the scanner `spellwarden==1.38.0`, up from 1.37.0. SW-SKL-019 no longer reports a prose line that only names the fetch tool, which it lowered from medium but still judged at medium, and `npm install && npm test` is no longer an unpinned install. The repository's own CI scan uses the Spellwarden action v1.38.0.
+- Runs the scanner `spellwarden==1.38.0`, up from 1.37.0. SW-SKL-019 shows a prose line that only names the fetch tool at low, lowered from medium, and still judges it at medium, so `--fail-on medium` fails on it as before; and 1.38.0 no longer reports `npm install && npm test` as an unpinned install (scanner 1.38.1 reports it again). The repository's own CI scan uses the Spellwarden action v1.38.0.
 
 ## 1.20.0 (2026-12-17)
 
