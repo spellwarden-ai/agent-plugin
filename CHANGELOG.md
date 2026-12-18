@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.21.0 (2026-12-18)
+
+- Runs the scanner `spellwarden==1.38.0`, up from 1.37.0. SW-SKL-019 no longer reports a prose line that only names the fetch tool, which it lowered from medium but still judged at medium, and `npm install && npm test` is no longer an unpinned install. The repository's own CI scan uses the Spellwarden action v1.38.0.
+
 ## 1.20.0 (2026-12-17)
 
 - Runs the scanner `spellwarden==1.37.0` (75 rules, rules version 2026.12.10), up from 1.36.0. One rule is new, SW-ADV-001 (critical): a skill or an MCP server whose exact content a published Spellwarden advisory lists. The scanner compares offline, and the release ships no advisory yet. The hook rules now read a hook's arguments as well as its command, so SW-CFG-005, SW-CFG-006 and SW-CFG-007 can report a remote script run through `args`. The repository's own CI scan uses the Spellwarden action v1.37.0.
