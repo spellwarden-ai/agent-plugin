@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.24.0 (2026-12-20)
+
+- Runs the scanner `spellwarden==1.41.0` (75 rules, rules version 2026.12.20), up from 1.40.0. SW-SKL-009 now reads more plain npm spellings: an option between `npm` and `install` (`npm --silent install left-pad`), the same for `yarn add` and `pnpm add`, a name followed by `@` and nothing else, an alias with no version, and a quoted command word. The scanner also adds two policy export targets, `agentcore-policy` (AWS AgentCore Policy) and `cloudflare-egress` (the egress proxy of a Cloudflare container sandbox). No rule is added and no finding of 1.40.0 is lost. The repository's own CI scan uses the Spellwarden action v1.41.0.
+
 ## 1.23.0 (2026-12-20)
 
 - Runs the scanner `spellwarden==1.40.0` (75 rules, rules version 2026.12.19, rule set unchanged), up from 1.39.0. SW-SKL-009 now also reports a quoted scoped npm name with no version where a sign, a bracket or another quote stands beside it, such as `npm install "@scope/pkg";` and `sh -c "npm install '@scope/pkg'"`. With `--probe`, the scanner reads a server that streams its answer to the end and says what it could not read, so an open server whose tool list could not be read whole now gives SW-MCP-001 at high. More forms of a bearer token are masked in reports. The repository's own CI scan uses the Spellwarden action v1.40.0.
