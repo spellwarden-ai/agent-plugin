@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.23.0 (2026-12-20)
+
+- Runs the scanner `spellwarden==1.40.0` (75 rules, rules version 2026.12.19, rule set unchanged), up from 1.39.0. SW-SKL-009 now also reports a quoted scoped npm name with no version where a sign, a bracket or another quote stands beside it, such as `npm install "@scope/pkg";` and `sh -c "npm install '@scope/pkg'"`. With `--probe`, the scanner reads a server that streams its answer to the end and says what it could not read, so an open server whose tool list could not be read whole now gives SW-MCP-001 at high. More forms of a bearer token are masked in reports. The repository's own CI scan uses the Spellwarden action v1.40.0.
+
 ## 1.22.0 (2026-12-18)
 
 - Runs the scanner `spellwarden==1.39.0`, up from 1.38.0. Scanner 1.38.1 withdrew both changes of 1.38.0: SW-SKL-019 reports a prose line that only names the fetch tool at medium again, with no lowering, and `npm install && npm test` is reported as an unpinned install again. SW-SKL-009 now also reports a scoped npm name given in quotes, such as `npm install "@scope/pkg"`, which the quote had hidden. The repository's own CI scan uses the Spellwarden action v1.39.0.
