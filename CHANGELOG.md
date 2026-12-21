@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.25.0 (2026-12-21)
+
+- Runs the scanner `spellwarden==1.42.0` (75 rules, rules version 2026.12.20), up from 1.41.0. The scanner's HTML report gains one paragraph in free mode, which `--no-invite` leaves out; no rule changed. The CI skill pins the GitHub Action and the GitLab component 1.42.0.
+
 ## 1.24.0 (2026-12-20)
 
 - Runs the scanner `spellwarden==1.41.0` (75 rules, rules version 2026.12.20), up from 1.40.0. SW-SKL-009 now reads more plain npm spellings: an option between `npm` and `install` (`npm --silent install left-pad`), the same for `yarn add` and `pnpm add`, a name followed by `@` and nothing else, an alias with no version, and a quoted command word. The scanner also adds two policy export targets, `agentcore-policy` (AWS AgentCore Policy) and `cloudflare-egress` (the egress proxy of a Cloudflare container sandbox). No rule is added and no finding of 1.40.0 is lost. The repository's own CI scan uses the Spellwarden action v1.41.0.
