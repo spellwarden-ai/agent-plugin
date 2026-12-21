@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.27.0 (2026-12-21)
+
+- Runs the scanner `spellwarden==1.43.1` (75 rules, rules version 2026.12.20), up from 1.43.0. The patch changes how `spellwarden verify` and `spellwarden hash` treat a directory link a skill's digest covers, which the skills do not use; no rule changed and no scan output changed. The CI skill pins the GitHub Action and the GitLab component 1.43.1.
+
 ## 1.26.0 (2026-12-21)
 
 - Runs the scanner `spellwarden==1.43.0` (75 rules, rules version 2026.12.20), up from 1.42.0. The scanner adds `scan --format attestation`, `spellwarden verify` and `hash --write`, which the skills do not use; no rule changed and no existing output changed. The CI skill pins the GitHub Action and the GitLab component 1.43.0.
