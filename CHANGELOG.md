@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.0 (2026-12-21)
+
+- Runs the scanner `spellwarden==1.43.0` (75 rules, rules version 2026.12.20), up from 1.42.0. The scanner adds `scan --format attestation`, `spellwarden verify` and `hash --write`, which the skills do not use; no rule changed and no existing output changed. The CI skill pins the GitHub Action and the GitLab component 1.43.0.
+
 ## 1.25.0 (2026-12-21)
 
 - Runs the scanner `spellwarden==1.42.0` (75 rules, rules version 2026.12.20), up from 1.41.0. The scanner's HTML report gains one paragraph in free mode, which `--no-invite` leaves out; no rule changed. The CI skill pins the GitHub Action and the GitLab component 1.42.0.
