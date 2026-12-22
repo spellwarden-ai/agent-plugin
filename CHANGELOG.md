@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.28.0 (2026-12-22)
+
+- Runs the scanner `spellwarden==1.44.0` (75 rules, rules version 2026.12.20), up from 1.43.1. The release fills the scanner's embedded attestation key list with Spellwarden's signing key and its standby, which `spellwarden verify` uses and the skills do not; no rule changed and no scan output changed. The CI skill pins the GitHub Action and the GitLab component 1.44.0.
+
 ## 1.27.0 (2026-12-21)
 
 - Runs the scanner `spellwarden==1.43.1` (75 rules, rules version 2026.12.20), up from 1.43.0. The patch changes how `spellwarden verify` and `spellwarden hash` treat a directory link a skill's digest covers, which the skills do not use; no rule changed and no scan output changed. The CI skill pins the GitHub Action and the GitLab component 1.43.1.
