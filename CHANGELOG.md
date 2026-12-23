@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.29.0 (2026-12-23)
+
+- Runs the scanner `spellwarden==1.45.0` (75 rules, rules version 2026.12.20), up from 1.44.0. Update if you scan a folder below the top of a repository: from 0.3.0 to 1.44.0 a committed folder laid out like a git repository could make such a scan read nothing and pass; 1.45.0 reads the files. A scan also names archives it does not open in a notice. No rule changed. The CI skill pins the GitHub Action and the GitLab component 1.45.0.
+
 ## 1.28.0 (2026-12-22)
 
 - Runs the scanner `spellwarden==1.44.0` (75 rules, rules version 2026.12.20), up from 1.43.1. The release fills the scanner's embedded attestation key list with Spellwarden's signing key and its standby, which `spellwarden verify` uses and the skills do not; no rule changed and no scan output changed. The CI skill pins the GitHub Action and the GitLab component 1.44.0.
