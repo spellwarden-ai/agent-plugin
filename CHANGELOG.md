@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.31.0 (2026-12-23)
+
+- Runs the scanner `spellwarden==1.46.0` (75 rules, rules version 2026.12.23), up from 1.45.1. Update for its security fixes: a folder with a `.git` of its own can no longer make a scan read another folder in its place, or start a program its settings name, and `git` is never taken from the folder that is read. A scan that passed can now end with exit 2, when it finds a submodule, a repository cloned into yours or a folder it cannot open that may hold content an agent reads; the message says how to go on. With `--probe`, SW-MCP-011 also finds instructions whose words are joined. SW-SKL-012 no longer takes the noun "source" for a read in a few fixed phrases. No rule was added or removed. The CI skill pins the GitHub Action and the GitLab component 1.46.0.
+
 ## 1.30.0 (2026-12-23)
 
 - Runs the scanner `spellwarden==1.45.1` (75 rules, rules version 2026.12.20), up from 1.45.0. The files a scan writes can now be read by other users of the machine, under your umask, so the next job of a pipeline can use them; signing in the GitLab component needs it. No rule changed. The CI skill pins the GitHub Action and the GitLab component 1.45.1.
