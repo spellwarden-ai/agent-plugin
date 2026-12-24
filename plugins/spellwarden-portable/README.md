@@ -2,7 +2,7 @@
 
 Check an agent skill, plugin, marketplace, extension or MCP server before you install it. This folder is the same plugin in the portable [Agent Plugins](https://agent-plugins.org/) 1.0.0 format: a `plugin.json` manifest and the five skills under `skills/`. The skills work around the open-source [Spellwarden scanner](https://github.com/spellwarden-ai/spellwarden) (Apache-2.0): run it on the content first, on your own machine, tell you what it found so you can decide, and help with what comes after the scan.
 
-The scanner checks skills, plugins and marketplaces, hooks, MCP client configurations, instruction files such as `AGENTS.md`, and A2A agent cards against its published rules, each mapped to the OWASP lists for agents and MCP. It reads files and never runs what it reads. A passed scan means that no rule found a problem; it does not prove the content is safe.
+The scanner checks skills, plugins and marketplaces, hooks, MCP client configurations, instruction files such as `AGENTS.md`, and A2A agent cards against its published rules, each mapped to the OWASP lists for agents and MCP. It reads files and never runs what it reads. A scan can pass with findings below the severity that fails it, and a pass does not prove that the content is safe.
 
 ## Install
 

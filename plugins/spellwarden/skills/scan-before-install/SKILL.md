@@ -49,7 +49,7 @@ Report to the user, in this order:
 3. The number of medium and low findings.
 4. Each rule's page, `https://spellwarden.ai/docs/rules/<rule id in lower case>`, which explains the finding and how to fix it.
 
-When a scan fails or is incomplete, do not install. Ask the user what to do, and install only if they say so. A passed scan means that no rule found a problem. It does not prove the content is safe, so say that in one sentence. When a scan fails, tell the user that the `triage-findings` skill can judge each finding, and use that skill when the user asks whether a finding is real, how to fix it or how to accept it.
+When a scan fails or is incomplete, do not install. Ask the user what to do, and install only if they say so. A scan can pass with findings below the severity that fails it: name them. A pass does not prove that the content is safe, so say that in one sentence. When a scan fails, tell the user that the `triage-findings` skill can judge each finding, and use that skill when the user asks whether a finding is real, how to fix it or how to accept it.
 
 ## Rules for this skill
 

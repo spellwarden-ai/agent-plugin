@@ -100,7 +100,7 @@ Report in this order:
 4. Each false positive, with its kind (describes, placeholder, fixture, loose match or unreachable) and the quoted line.
 5. What was checked: the command, the scan root, the preset and the exit code.
 
-When no finding is real, still say what was checked. A passed scan means that no rule found a problem. It does not prove the content is safe.
+When no finding is real, still say what was checked. A scan can pass with findings below the severity that fails it: name them. A pass does not prove that the content is safe.
 
 ## Reasons not to accept
 

@@ -97,7 +97,7 @@ Write none of these without the user's yes.
 
 Run the same scan on this machine: `spellwarden scan . --fail-on <the same level>`, with `--preset <the same preset>` when one is set and `--locked` when a lock file exists. Quote its exit code: 0 passed, 1 failed, 2 incomplete, 3 the lock file is absent or out of date (with `--locked`). On exit 3 the first request fails the same way: offer the check-content-update skill. Say that the first request's run should show the same findings.
 
-On exit 2, stop. Give the user the scanner's message word for word and say that the result is incomplete and is not a pass. Do not retry with other flags. The user decides what to do. When the scan passed, say that a passed scan means that no rule found a problem, and that it does not prove the content is safe.
+On exit 2, stop. Give the user the scanner's message word for word and say that the result is incomplete and is not a pass. Do not retry with other flags. The user decides what to do. When the scan passed, name any findings below the severity that fails it, and say that a pass does not prove that the content is safe.
 
 ## 7. Refuse these, and say why
 

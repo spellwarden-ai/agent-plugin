@@ -73,7 +73,7 @@ Run a fresh `spellwarden scan <repository root> --preset strict` after the last 
 - Exit 0, and every remaining medium and low finding listed with the user's decision on it: say "ready to publish", and list what was checked: the commands, the root, the preset, the exit codes and the checks of step 4.
 - Anything else: say what is left to do.
 
-A passed scan means that no rule found a problem. It does not prove the content is safe. Never call the content safe.
+A scan can pass with findings below the severity that fails it: name them. A pass does not prove that the content is safe. Never call the content safe.
 
 ## Rules for this skill
 

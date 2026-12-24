@@ -85,7 +85,7 @@ For a remote server (an entry with a `url`), offer to add `--probe`: the probe c
 2. The three riskiest changed files, one line each.
 3. What was checked: the commands, the root and the exit codes.
 
-Give the full list per file when the user asks for it. When the scan passed, say that a passed scan means that no rule found a problem, and that it does not prove the update is safe.
+Give the full list per file when the user asks for it. When the scan passed, name any findings below the severity that fails it, and say that a pass does not prove that the update is safe.
 
 ## 7. Ask twice: once for the update, once for the lock
 
