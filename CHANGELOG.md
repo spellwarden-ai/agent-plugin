@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.33.0 (2026-12-25)
+
+- Runs the scanner `spellwarden==1.48.0` (81 rules, rules version 2026.12.26), up from 1.47.0. SW-A2A-007 now also reports an agent card on which every security requirement is empty, because such a card asks its callers for no sign-in. An address with a backslash before its path does not name one host: a probe sends nothing to it, a notice says so, and the registry gate reports such an entry as one it cannot identify. No rule was added or removed. The CI skill pins the GitHub Action and the GitLab component 1.48.0.
+
 ## 1.32.0 (2026-12-25)
 
 - Runs the scanner `spellwarden==1.47.0` (81 rules, rules version 2026.12.24), up from 1.46.0. Six rules on calls between agents are new; four of them run only when your repository or your organisation has a delegation policy, one only behind the registry gate, and one only for programs that use the Python package. With `--probe`, judging one MCP server has a time limit, and the result says when the limit was not enough; a server that names a malformed address is now judged, so it can give findings it did not give before. A date that does not exist in a settings file or in a skill's front matter no longer stops a scan with an internal error. The CI skill pins the GitHub Action and the GitLab component 1.47.0.
