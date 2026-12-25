@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.32.0 (2026-12-25)
+
+- Runs the scanner `spellwarden==1.47.0` (81 rules, rules version 2026.12.24), up from 1.46.0. Six rules on calls between agents are new; four of them run only when your repository or your organisation has a delegation policy, one only behind the registry gate, and one only for programs that use the Python package. With `--probe`, judging one MCP server has a time limit, and the result says when the limit was not enough; a server that names a malformed address is now judged, so it can give findings it did not give before. A date that does not exist in a settings file or in a skill's front matter no longer stops a scan with an internal error. The CI skill pins the GitHub Action and the GitLab component 1.47.0.
+- The skills no longer say that a passed scan means that no rule found a problem: a scan can pass with findings below the severity that fails it, and the skills now name those.
+
 ## 1.31.0 (2026-12-23)
 
 - Runs the scanner `spellwarden==1.46.0` (75 rules, rules version 2026.12.23), up from 1.45.1. Update for its security fixes: a folder with a `.git` of its own can no longer make a scan read another folder in its place, or start a program its settings name, and `git` is never taken from the folder that is read. A scan that passed can now end with exit 2, when it finds a submodule, a repository cloned into yours or a folder it cannot open that may hold content an agent reads; the message says how to go on. With `--probe`, SW-MCP-011 also finds instructions whose words are joined. SW-SKL-012 no longer takes the noun "source" for a read in a few fixed phrases. No rule was added or removed. The CI skill pins the GitHub Action and the GitLab component 1.46.0.
