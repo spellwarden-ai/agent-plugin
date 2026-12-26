@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.34.0 (2026-12-26)
+
+- Runs the scanner `spellwarden==1.49.0` (rules version 2026.12.27), up from 1.48.0. SW-SKL-004 now follows an encoded payload over several lines, through JavaScript, TypeScript, Python and shell, to the line that runs it. The dependency folders inside a skill (`node_modules`, `.venv`, `venv`) are read for such a payload, and the notice `dependency_folder` names them. SW-SKL-001 reports an order to run a command as soon as the skill is installed. A probe says of every `https` server of a configuration that it was probed or why it was not. No rule was added or removed. The CI skill pins the GitHub Action and the GitLab component 1.49.0.
+
 ## 1.33.0 (2026-12-25)
 
 - Runs the scanner `spellwarden==1.48.0` (81 rules, rules version 2026.12.26), up from 1.47.0. SW-A2A-007 now also reports an agent card on which every security requirement is empty, because such a card asks its callers for no sign-in. An address with a backslash before its path does not name one host: a probe sends nothing to it, a notice says so, and the registry gate reports such an entry as one it cannot identify. No rule was added or removed. The CI skill pins the GitHub Action and the GitLab component 1.48.0.
