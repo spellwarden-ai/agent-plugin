@@ -47,12 +47,12 @@ jobs:
           fetch-depth: 0
       - uses: spellwarden-ai/scan@e37e63bafe8fd29a45c15939118a30e9f38e7f0e  # v1.49.0
         with:
-          fail-on: high
+          fail-on: recommended
 ```
 
 Inputs at their defaults are left out, except `fail-on`, which is written for clarity. Explain the inputs the user may set:
 
-- `fail-on`: `critical`, `high`, `medium`, `low` or `never`. The default is `high`.
+- `fail-on`: `recommended` (the default), `critical`, `high`, `medium`, `low` or `never`. `recommended` fails on findings of high severity or worse, and on medium findings in skills and instruction files.
 - `preset`: `strict`, `balanced` or `low-noise`.
 - `locked`: `auto` checks `.spellwarden/lock.json` when the file exists.
 - `comment`: one pull request comment, kept up to date.
@@ -74,7 +74,7 @@ Read `.gitlab-ci.yml` first. Propose adding:
 include:
   - component: gitlab.com/spellwarden-ai/scan/scan@1.49.0
     inputs:
-      fail-on: high
+      fail-on: recommended
 ```
 
 - When the file already has an `include:` key, add the component to that list. Do not write a second key.
