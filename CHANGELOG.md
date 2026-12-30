@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.35.0 (2026-12-30)
+
+- Runs the scanner `spellwarden==2.0.0` (rules version 2026.12.28), up from 1.49.0. New rules report a shell for somebody else, a miner, a service that stays behind, a container with a way out to its host, code that is downloaded and run, and an agent's settings that send the model's traffic elsewhere. Many everyday lines weigh less than before. The report says in words what the scanner thinks of each skill.
+- **A scan can fail that passed before.** The scanner's default level is now `recommended`: high or above everywhere, and medium too in skills and instruction files. The skills say so where they explain the exit code. `--fail-on high` is the level of the releases before.
+- The CI skill pins the GitHub Action and the GitLab component 2.0.0 and uses the same default.
+
 ## 1.34.0 (2026-12-26)
 
 - Runs the scanner `spellwarden==1.49.0` (rules version 2026.12.27), up from 1.48.0. SW-SKL-004 now follows an encoded payload over several lines, through JavaScript, TypeScript, Python and shell, to the line that runs it. The dependency folders inside a skill (`node_modules`, `.venv`, `venv`) are read for such a payload, and the notice `dependency_folder` names them. SW-SKL-001 reports an order to run a command as soon as the skill is installed. A probe says of every `https` server of a configuration that it was probed or why it was not. No rule was added or removed. The CI skill pins the GitHub Action and the GitLab component 1.49.0.
