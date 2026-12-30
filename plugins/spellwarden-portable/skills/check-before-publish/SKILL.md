@@ -27,8 +27,8 @@ In the repository root, run `spellwarden scan --staged`. It reads only what is s
 
 | Code | Meaning |
 |---|---|
-| 0 | No finding at or above `high`. |
-| 1 | At least one finding at or above `high`. |
+| 0 | No finding that fails a scan: nothing at `high` or above, and nothing shown at medium in a skill or an instruction file. |
+| 1 | At least one finding that fails a scan: at `high` or above, or shown at medium in a skill or an instruction file. |
 | 2 | The scan is incomplete: something could not be read, or the command was wrong. |
 
 On exit 2 at any step, stop. Give the user the scanner's message word for word and say that the result is incomplete and is not a pass. Do not retry with other flags and do not present a partial reading as a result. The user decides what to do.

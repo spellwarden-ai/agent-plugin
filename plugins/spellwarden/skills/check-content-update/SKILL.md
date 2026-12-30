@@ -75,7 +75,7 @@ Scan the temporary checkout, or the repository root:
 
 For a new MCP server entry, the scanner reads MCP servers from a client configuration file, so give it a scan copy in the temporary directory: a new JSON file that holds only the new server entry, in the usual form `{"mcpServers": {"<name>": {...}}}`. The scanner looks for that copy under the name `.mcp.json`. Then scan the temporary directory. The user's own configuration stays as it is.
 
-Read the exit code: 0 means no finding at or above `high`, 1 at least one, 2 incomplete.
+Read the exit code: 0 means no finding that fails a scan, 1 at least one (at `high` or above, or shown at medium in a skill or an instruction file), 2 incomplete.
 
 For a remote server (an entry with a `url`), offer to add `--probe`: the probe connects to that address without credentials and checks the server's tool list and sign-in. Use it only when the user agrees.
 

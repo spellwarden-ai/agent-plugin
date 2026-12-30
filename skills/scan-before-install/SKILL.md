@@ -38,14 +38,14 @@ The exit code says what happened:
 
 | Code | Meaning |
 |---|---|
-| 0 | No finding at or above `high`. |
-| 1 | At least one finding at or above `high`. |
+| 0 | No finding that fails a scan: nothing at `high` or above, and nothing shown at medium in a skill or an instruction file. |
+| 1 | At least one finding that fails a scan: at `high` or above, or shown at medium in a skill or an instruction file. |
 | 2 | The scan is incomplete: something could not be read, or the command was wrong. Treat it as not checked, never as a pass. |
 
 Report to the user, in this order:
 
 1. The result in one line: passed, failed or incomplete.
-2. Each critical and high finding: rule id, title, file and line.
+2. Each critical and high finding, and each medium one in a skill or an instruction file: rule id, title, file and line.
 3. The number of medium and low findings.
 4. Each rule's page, `https://spellwarden.ai/docs/rules/<rule id in lower case>`, which explains the finding and how to fix it.
 
