@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.36.0 (2026-12-30)
+
+- Runs the scanner `spellwarden==2.1.0` (rules version 2026.12.30), up from 2.0.0. Long skills, and repositories whose skills start each other's programs, are scanned faster. SW-A2A-014 no longer reports the joiner that Persian, Arabic, Hindi and other scripts are spelled with. Nothing else a scan reports has changed.
+- The CI skill pins the GitHub Action and the GitLab component 2.1.0.
+
 ## 1.35.0 (2026-12-30)
 
 - Runs the scanner `spellwarden==2.0.0` (rules version 2026.12.28), up from 1.49.0. New rules report a shell for somebody else, a miner, a service that stays behind, a container with a way out to its host, code that is downloaded and run, and an agent's settings that send the model's traffic elsewhere. Many everyday lines weigh less than before. The report says in words what the scanner thinks of each skill.
