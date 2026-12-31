@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.37.0 (2026-12-31)
+
+- Runs the scanner `spellwarden==2.2.0` (rules version 2026.12.31), up from 2.1.0. Files that a skill uses in its `.git`, `__pycache__`, `node_modules`, `.venv` or `venv` are judged by every rule. No rule is added. What git tracks was judged before.
+- The CI skill pins the GitHub Action and the GitLab component 2.2.0.
+
 ## 1.36.0 (2026-12-30)
 
 - Runs the scanner `spellwarden==2.1.0` (rules version 2026.12.30), up from 2.0.0. Long skills, and repositories whose skills start each other's programs, are scanned faster. SW-A2A-014 no longer reports the joiner that Persian, Arabic, Hindi and other scripts are spelled with. Nothing else a scan reports has changed.
