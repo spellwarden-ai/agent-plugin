@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.39.0 (2027-01-02)
+
+- Runs the scanner `spellwarden==2.4.0` (rules version 2027.01.03), up from 2.3.0. The command that starts an MCP server is judged like a hook, and four rules on MCP servers are new: SW-CFG-019 to SW-CFG-022. SW-SKL-005, SW-SKL-007, SW-SKL-008, SW-SKL-009, SW-SKL-049, SW-SKL-052 and SW-SKL-053 find more. A skill or a repository that passed can fail.
+- The CI skill pins the GitHub Action and the GitLab component 2.4.0.
+
 ## 1.38.0 (2027-01-02)
 
 - Runs the scanner `spellwarden==2.3.0` (rules version 2027.01.02), up from 2.2.0. SW-SKL-001, SW-SKL-006, SW-SKL-008, SW-SKL-019 and SW-SKL-037 find more, and a word that a comment, emphasis or an odd mark breaks up is read in one piece. A skill that passed can now have a finding. No rule is added.
