@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.38.0 (2027-01-02)
+
+- Runs the scanner `spellwarden==2.3.0` (rules version 2027.01.02), up from 2.2.0. SW-SKL-001, SW-SKL-006, SW-SKL-008, SW-SKL-019 and SW-SKL-037 find more, and a word that a comment, emphasis or an odd mark breaks up is read in one piece. A skill that passed can now have a finding. No rule is added.
+- A scan names the dependency folders (`node_modules`, `.venv`, `venv`) that it left out, and the files that are not clean UTF-8.
+- The CI skill pins the GitHub Action and the GitLab component 2.3.0.
+
 ## 1.37.0 (2026-12-31)
 
 - Runs the scanner `spellwarden==2.2.0` (rules version 2026.12.31), up from 2.1.0. Files that a skill uses in its `.git`, `__pycache__`, `node_modules`, `.venv` or `venv` are judged by every rule. No rule is added. What git tracks was judged before.
